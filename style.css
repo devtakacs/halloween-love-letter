@@ -1,0 +1,354 @@
+/* ========================== */
+/* Global Styles */
+/* ========================== */
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Almendra+Display&family=Jim+Nightshade&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Jim Nightshade', cursive;
+  background: #0a0a0a;
+  background-image: 
+    radial-gradient(#400808 1px, transparent 1px),
+    radial-gradient(#400808 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: 0 0, 25px 25px;
+  color: #fff;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ========================== */
+/* Card Container */
+/* ========================== */
+.card {
+  background: linear-gradient(145deg, #2a0f0f 0%, #1a0808 100%);
+  border: 2px solid #800000;
+  padding: 40px;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 0 30px rgba(255, 0, 0, 0.1),
+    0 0 60px rgba(255, 0, 0, 0.05),
+    0 0 90px rgba(255, 0, 0, 0.03);
+  backdrop-filter: blur(5px);
+}
+
+/* ========================== */
+/* Messages / Quotes */
+/* ========================== */
+#title {
+  transition: all 1s ease;
+  color: #ff4d4d;
+  text-shadow: 0 0 10px #ff0000, 0 0 20px #990000;
+  margin-bottom: 30px;
+}
+
+.fade-message {
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+  color: #ff4d4d;
+  text-shadow: 0 0 10px #ff0000, 0 0 20px #990000;
+  font-size: 2em;
+  line-height: 1.5em;
+  margin-bottom: 20px;
+  font-family: 'Jim Nightshade', cursive;
+  letter-spacing: 2px;
+}
+
+.final-message {
+  color: #ff0000;
+  text-shadow: 0 0 20px #ff0000;
+  font-size: 2.4em;
+  line-height: 1.6em;
+  font-family: 'UnifrakturMaguntia', cursive;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+}
+
+.signature {
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+  animation-delay: 1s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 60px;
+  margin-right: 40px;
+}
+
+.signature-text {
+  font-family: 'Jim Nightshade', cursive;
+  color: #ff4d4d;
+  font-size: 1.8em;
+  text-shadow: 0 0 10px #ff0000;
+  margin-bottom: 10px;
+}
+
+.signature-name {
+  font-family: 'UnifrakturMaguntia', cursive;
+  color: #ff0000;
+  font-size: 2.2em;
+  text-shadow: 0 0 15px #ff0000;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+}
+
+.fade-in-delayed {
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+  animation-delay: 2s;
+}
+
+#restart-btn {
+  margin-top: 40px;
+  font-family: 'Jim Nightshade', cursive;
+  font-size: 1.5em;
+  background: transparent;
+  border: 2px solid #ff4d4d;
+  color: #ff4d4d;
+  padding: 10px 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#restart-btn:hover {
+  background: rgba(255, 0, 0, 0.1);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================== */
+/* Buttons */
+/* ========================== */
+button {
+  background: #550000;
+  color: #fff;
+  border: 2px solid #ff4d4d;
+  padding: 12px 30px;
+  font-size: 1.4em;
+  cursor: pointer;
+  margin: 15px;
+  font-family: 'Almendra Display', cursive;
+  position: relative;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+button:hover {
+  background: #800000;
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.98);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
+
+/* ========================== */
+/* Hide elements initially */
+/* ========================== */
+#message-area, #next-btn {
+  display: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ========================== */
+/* Floating bats for Halloween vibe */
+/* ========================== */
+.bat {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: url('assets/bat.png') no-repeat center center;
+  background-size: contain;
+  animation: fly 10s linear infinite;
+}
+
+@keyframes fly {
+  0% { transform: translateX(-60px) translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translateX(600px) translateY(-150px) rotate(180deg); opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(700px) translateY(0) rotate(360deg); opacity: 0; }
+}
+
+#emoji-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 90;
+}
+
+.halloween-emoji {
+  position: absolute;
+  cursor: pointer;
+  opacity: 0;
+  z-index: 100;
+  user-select: none;
+  pointer-events: auto;
+  transform: translate(var(--target-x, 0), var(--target-y, 0));
+  animation: floatUpDown 3s steps(6) infinite;
+  filter: drop-shadow(2px 2px 4px rgba(255, 107, 0, 0.4));
+  image-rendering: pixelated;
+}
+
+.halloween-emoji img {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+  transform: scale(2);
+  transform-origin: center;
+  filter: drop-shadow(0 0 10px rgba(255, 87, 34, 0.4));
+  transition: all 0.3s ease;
+}
+
+/* Mobile Portrait Mode */
+@media (max-width: 768px) and (orientation: portrait) {
+  .card {
+    width: 95%;
+    padding: 20px;
+  }
+  
+  .fade-message {
+    font-size: 2.4em;
+  }
+  
+  #title {
+    font-size: 3.5em;
+  }
+  
+  .final-message {
+    font-size: 2.8em;
+  }
+  
+  .signature-text {
+    font-size: 2.2em;
+  }
+  
+  .signature-name {
+    font-size: 2.6em;
+  }
+}
+
+/* Mobile Landscape Mode */
+@media (max-height: 600px) and (orientation: landscape) {
+  .halloween-emoji img {
+    width: 48px;
+    height: 48px;
+    transform: scale(1.5);
+  }
+  
+  .halloween-emoji:hover img {
+    transform: scale(1.7);
+  }
+  
+  .card {
+    width: 85%;
+    padding: 20px;
+  }
+}
+
+.halloween-emoji:hover img {
+  filter: drop-shadow(0 0 15px rgba(255, 87, 34, 0.6));
+  transform: scale(2.2);
+}
+
+.hint-bubble {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid #ff4d4d;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-family: 'Jim Nightshade', cursive;
+  color: #ff4d4d;
+  font-size: 1.2em;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: fadeInOut 3s ease-in-out infinite;
+}
+
+.hint-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 10px 10px 0;
+  border-style: solid;
+  border-color: #ff4d4d transparent transparent;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0; transform: translateY(0); }
+  20%, 80% { opacity: 1; transform: translateY(-5px); }
+}
+
+@keyframes floatUpDown {
+  0%, 100% {
+    transform: translate(var(--target-x, 0), calc(var(--target-y, 0) - 20px));
+  }
+  50% {
+    transform: translate(var(--target-x, 0), var(--target-y, 0));
+  }
+}
+
+.halloween-emoji:hover {
+  animation: floatUpDown 3s ease-in-out infinite, scaleOnHover 0.3s forwards;
+}
+
+@keyframes scaleOnHover {
+  to {
+    transform: translate(var(--target-x, 0), var(--target-y, 0)) scale(1.2);
+  }
+}
+
+@keyframes floatIn {
+  0% {
+    opacity: 0;
+    transform: translate(var(--target-x, 0), calc(var(--target-y, 0) + 100px));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(var(--target-x, 0), calc(var(--target-y, 0) - 20px));
+  }
+}
+
+@keyframes flyToCenter {
+  0% {
+    opacity: 1;
+    transform: translate(var(--start-x), var(--start-y));
+  }
+  50% {
+    opacity: 1;
+    transform: translate(
+      calc(var(--start-x) + (var(--end-x) - var(--start-x))/2), 
+      calc(min(var(--start-y), var(--end-y)) - 100px)
+    );
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--end-x), var(--end-y));
+  }
+}

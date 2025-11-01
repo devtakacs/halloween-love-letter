@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Halloween Love Letter 💌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Centered Card Container -->
+  <div class="card" id="container">
+    <h1 id="title">Open the Letter</h1>
+
+    <div id="message-area"></div>
+
+    <button id="start-btn">Open</button>
+    <button id="next-btn">Next</button>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop autoplay>
+    <source src="assets/eternal_love.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- SVG Definitions -->
+  <svg style="display: none;">
+    <defs>
+      <symbol id="pixel-pumpkin" viewBox="0 0 32 32">
+        <!-- Stem -->
+        <path fill="#2C5B21" d="M14 2h4v2h2v2h-2v2h-4V6h-2V4h2z"/>
+        <!-- Pumpkin body -->
+        <path fill="#FF6B00" d="M12 8h8v2h2v2h2v8h-2v2h-2v2H12v-2h-2v-2H8v-8h2v-2h2z"/>
+        <!-- Face -->
+        <path fill="#000000" d="M14 12h2v2h-2zM22 12h-2v2h2z"/> <!-- Eyes -->
+        <path fill="#000000" d="M14 18h2v2h-2v-2zm4 0h-2v2h2v-2zm-2 0v-2h-2v2z"/> <!-- Mouth -->
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Optional: floating bats for Halloween effect -->
+  <div class="bat" style="top:10%; left:0;"></div>
+  <div class="bat" style="top:40%; left:-50px;"></div>
+  <div class="bat" style="top:70%; left:-30px;"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
